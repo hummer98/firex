@@ -120,7 +120,87 @@ SDK v2 への移行。作業項目:
 - Tasks / MCP Apps 拡張の採用（現時点で必要性なし。`export` / `import` が長時間化して問題になった時点で再検討）。
 - HTTP トランスポート対応（ローカル CLI ツールという位置づけと合致しない）。
 
-## 5. 出典
+## 5. 性能面の差（コンテキスト量・レイテンシ）
+
+### 結論: 仕様/SDK の更新では **LLM のコンテキストは 1 バイトも減らない**
+
+2026-07-28 のキャッシュ関連機能（list 結果の `ttlMs` / `cacheScope`）は、
+**クライアント⇔サーバ間で `tools/list` を再取得しないためのトランスポート層の最適化**であり、
+モデルのプロンプトに注入されるツール定義そのものは変わらない。
+ツール定義の `Tool` 形状（`name` / `description` / `inputSchema`）は v1 と v2 で同一。
+
+### 実測値（firex v0.9.2 / ビルド後の `tools/list` 応答）
+
+| 項目 | 実測 |
+|---|---|
+| `tools/list` 応答全体 | 9,474 B |
+| ツール定義 8 本の合計 | 9,420 B ≒ **約 2,350 トークン** |
+| うち共通パラメータの重複分 | 2,806 B（**全体の 29.8%**） |
+
+ツール別の内訳（バイト）:
+
+```
+   909  firestore_get          desc   41 / schema  772
+  1720  firestore_list         desc   90 / schema 1533
+  1709  firestore_set          desc  398 / schema 1211
+  1592  firestore_update       desc  384 / schema 1105
+   819  firestore_delete       desc   84 / schema  636
+   765  firestore_collections  desc  116 / schema  545
+   830  firestore_export       desc   52 / schema  679
+  1076  firestore_import       desc   44 / schema  933
+```
+
+重複の内訳: `projectId` ×8 = 760 B、`databaseId` ×8 = 792 B、`format` ×8 = 816 B、
+`timezone` / `dateFormat` / `rawOutput` ×2 = 438 B。
+
+つまり **コンテキストを減らしたいなら、仕様移行ではなく firex 側のツール定義の設計**が効く。
+
+### レイテンシ（ステートレス化の効果）
+
+stdio 実測:
+
+| 項目 | 実測 |
+|---|---|
+| プロセス起動 → サーバ ready | 約 1,670 ms |
+| `initialize` の往復 | **約 7 ms** |
+
+ステートレス化で削減できるのはこの `initialize` 往復（+ `notifications/initialized`）のみで、
+**起動コスト全体の 0.5% 未満**。ローカル stdio では体感差はない。
+ステートレス化の性能上の狙いは HTTP のセッションアフィニティ排除と水平スケールであり、
+firex のようなローカル CLI には利得がない。
+
+### 出力側（実際に効くレバー）
+
+コンテキスト消費はツール定義（約 2,350 トークン、セッション中一定）より、
+**ツール実行結果**（`list` / `export` の返却データ）の方が支配的。ここは firex が既に持つ TOON が効く。
+
+フラットなドキュメント 50 件での実測:
+
+| 形式 | サイズ | 概算トークン |
+|---|---|---|
+| JSON (pretty) | 10,505 B | 約 2,630 |
+| JSON (compact) | 7,804 B | 約 1,950 |
+| **TOON** | **4,110 B** | **約 1,030**（pretty 比 **60.9% 削減**） |
+
+ただし TOON の表形式圧縮が効くのは**均質でフラットな配列**の場合。
+`{id, path, data:{...}}` のようなネスト構造のままだと削減率は 20% 程度まで落ちる（実測）。
+
+### 性能面での推奨アクション（仕様移行とは独立に実施可能）
+
+1. **`format` のデフォルトを `toon` に**、または `list` / `export` の大量返却時のみ TOON を既定にする。
+   現状 8 ツールすべて `format` の既定値が `json`。最大 60% の出力トークン削減余地。
+2. **ネスト構造のフラット化**を TOON 出力時に検討（表形式圧縮を効かせる）。
+   現状のドキュメント表現では TOON の利得を活かしきれていない。
+3. **ツール定義のスリム化**（約 2,350 トークンの 3 割が共通パラメータの重複）。
+   `projectId` / `databaseId` / `format` の `description` を短縮するだけで数百トークン削減できる。
+   例: `firestore_set` / `firestore_update` は `description` と `data` の `describe` に
+   `$fieldValue` / `$timestampValue` の同じ説明文を重複記載しており、片方に集約できる。
+4. 将来 SDK v2 に移行した場合、`export` / `import` を **Tasks 拡張**に載せると
+   大きな結果本体をコンテキストに直接載せずハンドル経由で扱える余地がある（現時点では任意）。
+
+※ トークン数はいずれもバイト数÷4 の概算。実際のトークナイザでは前後する。
+
+## 6. 出典
 
 - [Key Changes — MCP Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - [The 2026-07-28 Specification | MCP Blog](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
