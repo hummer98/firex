@@ -717,6 +717,11 @@ See [date-fns format documentation](https://date-fns.org/docs/format) for all av
 - Firestore does not support `undefined`, functions, or symbols
 - Nested objects must be plain objects
 
+**CLI prints `155 {...} CallSettings` instead of Firestore data**
+- This is caused by debug output accidentally included in `google-gax@4.6.0` and is fixed in `4.6.1`
+- Check the installed version with `npm ls google-gax`
+- If `4.6.0` is installed, run `npm update google-gax`, then confirm that `4.6.1` or later is installed
+
 ## Security Considerations
 
 ### Service Account Key Protection
