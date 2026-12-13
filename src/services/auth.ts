@@ -42,6 +42,7 @@ export class AuthService {
       if (config.credentialPath) {
         // Use service account key file
         try {
+          // eslint-disable-next-line @typescript-eslint/no-var-requires
           const serviceAccount = require(config.credentialPath);
           credential = cert(serviceAccount);
         } catch (error) {

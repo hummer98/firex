@@ -163,7 +163,7 @@ export class LoggingService {
 
     // Mask file paths containing service account keys
     masked = masked.replace(
-      /([\/\\][\w\-\.]+)*[\/\\](.*service[\-_]?account.*\.json)/gi,
+      /([/\\][\w.-]+)*[/\\](.*service[-_]?account.*\.json)/gi,
       '[REDACTED]'
     );
 
