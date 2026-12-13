@@ -59,7 +59,7 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npm test -- --run --reporter=verbose
+        run: npm test -- --reporter=verbose
 
       - name: Run tests with coverage
         if: matrix.node-version == '22'
