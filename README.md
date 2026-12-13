@@ -388,7 +388,7 @@ firex doctor [options]
 
 | Category | Check Item | Description |
 |----------|------------|-------------|
-| Environment | Node.js Version | Verifies Node.js 18.0.0 or later is installed |
+| Environment | Node.js Version | Verifies Node.js 22.0.0 or later is installed |
 | Environment | Firebase CLI | Checks if Firebase CLI is installed |
 | Environment | Authentication | Verifies valid credentials (ADC or Service Account) |
 | Firebase | .firebaserc | Checks for Firebase project configuration |
@@ -418,7 +418,7 @@ Node.js: v20.10.0
 Platform: darwin
 
 --- Checks ---
-[OK] Node.js version 20.10.0 meets minimum requirement (18.0.0)
+[OK] Node.js version 22.12.0 meets minimum requirement (22.0.0)
 [OK] Firebase CLI installed (version 13.0.0)
 [OK] Valid authentication found via ADC
 [OK] .firebaserc found, default project: my-project
@@ -965,7 +965,7 @@ src/
 
 ## Requirements
 
-- Node.js 18 or later
+- Node.js 22 or later
 - Firebase project with Firestore enabled
 - Service account with Firestore access (or ADC)
 
