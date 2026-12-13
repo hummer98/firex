@@ -14,9 +14,9 @@ describe('EnvironmentChecker', () => {
 
   describe('checkNodeVersion', () => {
     it('should return success when Node.js version meets minimum requirement', () => {
-      // Mock process.version to v20.0.0
+      // Mock process.version to v24.0.0
       const originalVersion = process.version;
-      Object.defineProperty(process, 'version', { value: 'v20.0.0', configurable: true });
+      Object.defineProperty(process, 'version', { value: 'v24.0.0', configurable: true });
 
       const result = checker.checkNodeVersion();
 
@@ -24,15 +24,15 @@ describe('EnvironmentChecker', () => {
       if (result.isOk()) {
         expect(result.value.status).toBe('success');
         expect(result.value.category).toBe('node-version');
-        expect(result.value.message).toContain('v20.0.0');
+        expect(result.value.message).toContain('v24.0.0');
       }
 
       Object.defineProperty(process, 'version', { value: originalVersion, configurable: true });
     });
 
-    it('should return success for Node.js 18.0.0 (minimum version)', () => {
+    it('should return success for Node.js 22.0.0 (minimum version)', () => {
       const originalVersion = process.version;
-      Object.defineProperty(process, 'version', { value: 'v18.0.0', configurable: true });
+      Object.defineProperty(process, 'version', { value: 'v22.0.0', configurable: true });
 
       const result = checker.checkNodeVersion();
 
@@ -46,7 +46,7 @@ describe('EnvironmentChecker', () => {
 
     it('should return error when Node.js version is below minimum requirement', () => {
       const originalVersion = process.version;
-      Object.defineProperty(process, 'version', { value: 'v16.0.0', configurable: true });
+      Object.defineProperty(process, 'version', { value: 'v20.0.0', configurable: true });
 
       const result = checker.checkNodeVersion();
 
@@ -55,15 +55,15 @@ describe('EnvironmentChecker', () => {
         expect(result.value.status).toBe('error');
         expect(result.value.category).toBe('node-version');
         expect(result.value.guidance).toBeDefined();
-        expect(result.value.guidance).toContain('18');
+        expect(result.value.guidance).toContain('22');
       }
 
       Object.defineProperty(process, 'version', { value: originalVersion, configurable: true });
     });
 
-    it('should handle edge case version v17.9.9', () => {
+    it('should handle edge case version v21.9.9', () => {
       const originalVersion = process.version;
-      Object.defineProperty(process, 'version', { value: 'v17.9.9', configurable: true });
+      Object.defineProperty(process, 'version', { value: 'v21.9.9', configurable: true });
 
       const result = checker.checkNodeVersion();
 

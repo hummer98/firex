@@ -17,7 +17,7 @@ const execAsync = promisify(exec);
 /**
  * Minimum required Node.js version
  */
-const MIN_NODE_VERSION = '18.0.0';
+const MIN_NODE_VERSION = '22.0.0';
 
 /**
  * Authentication type enumeration

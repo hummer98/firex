@@ -206,12 +206,12 @@ export class ConfigService {
       if (profile && rawConfig.profiles && rawConfig.profiles[profile]) {
         const profileConfig = rawConfig.profiles[profile];
         // Merge base config with profile config
-        const { profiles, ...baseConfig } = rawConfig;
+        const { profiles: _profiles, ...baseConfig } = rawConfig;
         return ok({ ...baseConfig, ...profileConfig });
       }
 
       // Remove profiles from final config
-      const { profiles, ...config } = rawConfig;
+      const { profiles: _profiles, ...config } = rawConfig;
       return ok(config);
     } catch (error) {
       if (error instanceof Error) {

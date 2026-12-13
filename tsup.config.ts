@@ -17,6 +17,6 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   shims: true,
-  target: 'node18',
+  target: 'node22',
   outDir: 'dist',
 });

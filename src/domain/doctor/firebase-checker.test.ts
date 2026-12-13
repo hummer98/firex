@@ -28,7 +28,7 @@ describe('FirebaseChecker', () => {
     });
 
     it('should search parent directories for .firebaserc', async () => {
-      let searchedPaths: string[] = [];
+      const searchedPaths: string[] = [];
       const checker = new FirebaseChecker({
         readFile: async (path) => {
           searchedPaths.push(path);

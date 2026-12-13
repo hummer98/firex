@@ -209,7 +209,7 @@ export class BatchProcessor {
       }
 
       let importedCount = 0;
-      let skippedCount = 0;
+      const skippedCount = 0;
       let failedCount = 0;
 
       const documents = importData.documents;
