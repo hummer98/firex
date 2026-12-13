@@ -101,11 +101,11 @@
     "@types/node": "^20.19.27",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
     "@typescript-eslint/parser": "^6.21.0",
-    "@vitest/coverage-v8": "^4.0.15",
+    "@vitest/coverage-v8": "^4.1.12",
     "conventional-changelog-cli": "^5.0.0",
     "eslint": "^8.57.1",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^4.1.12"
   }
 }
