@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-13
+
+### Changed
+- **BREAKING: Node.js 22 以上が必須になりました**
+  - `engines.node` を `>=18.0.0` から `>=22.0.0` に変更。`firex doctor` の最低バージョン判定も 22.0.0 に
+  - Node.js 18 / 20 はどちらもサポートが終了しています。テストは Node.js 22 / 24 で実行しています
+
+### Security
+- `npm audit fix` で依存を更新（critical 4 件・high 19 件などを解消。メジャーな上げ方が要らない範囲）
+- vitest / @vitest/coverage-v8 を 4.1.12 に更新（GHSA-82fw-gwwq-j7x9、開発時だけ）
+- Dependabot（npm と GitHub Actions、毎週）を設定
+
+### Fixed
+- CI が一度も通っていなかった問題を修正（lockfile を npm 10 が受け付けない、ESLint の設定ファイルが無い、vitest に `--run` が 2 回渡る）
+
 ## [0.9.2] - 2026-07-09
 
 ### Fixed
@@ -254,7 +269,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API key and OAuth token masking
 - Secure file permission recommendations
 
-[Unreleased]: https://github.com/hummer98/firex/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/hummer98/firex/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/hummer98/firex/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/hummer98/firex/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/hummer98/firex/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/hummer98/firex/compare/v0.8.0...v0.9.0
