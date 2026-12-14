@@ -77,7 +77,8 @@ export class ConfigService {
           throw new Error(
             `YAML parse error in ${filepath}: ${
               error instanceof Error ? error.message : String(error)
-            }`
+            }`,
+            { cause: error }
           );
         }
       },
@@ -88,7 +89,8 @@ export class ConfigService {
           throw new Error(
             `YAML parse error in ${filepath}: ${
               error instanceof Error ? error.message : String(error)
-            }`
+            }`,
+            { cause: error }
           );
         }
       },

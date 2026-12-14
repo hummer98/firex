@@ -18,7 +18,6 @@ export type ErrorCategory = 'auth' | 'config' | 'validation' | 'firestore' | 'un
 export class ErrorHandler {
   private verbose: boolean;
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   constructor(_loggingService: LoggingService, verbose = false) {
     this.verbose = verbose;
   }
