@@ -2,6 +2,8 @@
  * Authentication service for Firebase Admin SDK initialization
  */
 
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { initializeApp, deleteApp, cert, applicationDefault, App } from 'firebase-admin/app';
 import { getFirestore, Firestore } from 'firebase-admin/firestore';
 import { Result, ok, err } from '../shared/types';
@@ -42,8 +44,9 @@ export class AuthService {
       if (config.credentialPath) {
         // Use service account key file
         try {
-          // eslint-disable-next-line @typescript-eslint/no-var-requires
-          const serviceAccount = require(config.credentialPath);
+          // Read with fs, not require(): require() is unavailable in the ESM build
+          // and would resolve relative paths against this module, not the cwd.
+          const serviceAccount = JSON.parse(readFileSync(resolve(config.credentialPath), 'utf8'));
           credential = cert(serviceAccount);
         } catch (error) {
           return err({

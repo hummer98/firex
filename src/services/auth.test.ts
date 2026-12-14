@@ -1,4 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
 import { AuthService } from './auth';
 import type { Config } from './config';
 
@@ -20,9 +23,10 @@ vi.mock('firebase-admin/firestore', () => ({
 }));
 
 // Import mocked modules for assertions
-import { initializeApp } from 'firebase-admin/app';
+import { initializeApp, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 const mockInitializeApp = vi.mocked(initializeApp);
+const mockCert = vi.mocked(cert);
 const mockGetFirestore = vi.mocked(getFirestore);
 
 describe('AuthService', () => {
@@ -83,6 +87,60 @@ describe('AuthService', () => {
       if (result.isErr() && result.error.type === 'INVALID_CREDENTIALS') {
         expect(result.error.message).toContain('サービスアカウントキー');
       }
+    });
+
+    describe('credentialPath (service account key file)', () => {
+      const serviceAccount = {
+        type: 'service_account',
+        project_id: 'test-project',
+        client_email: 'sa@test-project.iam.gserviceaccount.com',
+        private_key: '-----BEGIN PRIVATE KEY-----\\nabc\\n-----END PRIVATE KEY-----\\n',
+      };
+      let dir: string;
+
+      beforeEach(() => {
+        dir = mkdtempSync(join(tmpdir(), 'firex-auth-test-'));
+      });
+
+      afterEach(() => {
+        rmSync(dir, { recursive: true, force: true });
+      });
+
+      it('should read the key file and pass its contents to cert()', async () => {
+        const keyPath = join(dir, 'sa.json');
+        writeFileSync(keyPath, JSON.stringify(serviceAccount));
+
+        const result = await authService.initialize({ ...testConfig, credentialPath: keyPath });
+
+        expect(result.isOk()).toBe(true);
+        expect(mockCert).toHaveBeenCalledWith(serviceAccount);
+      });
+
+      it('should resolve a relative key path from the current directory', async () => {
+        const keyPath = join(dir, 'sa.json');
+        writeFileSync(keyPath, JSON.stringify(serviceAccount));
+
+        const result = await authService.initialize({
+          ...testConfig,
+          credentialPath: relative(process.cwd(), keyPath),
+        });
+
+        expect(result.isOk()).toBe(true);
+        expect(mockCert).toHaveBeenCalledWith(serviceAccount);
+      });
+
+      it('should return INVALID_CREDENTIALS when the key file is not valid JSON', async () => {
+        const keyPath = join(dir, 'broken.json');
+        writeFileSync(keyPath, '{ not json');
+
+        const result = await authService.initialize({ ...testConfig, credentialPath: keyPath });
+
+        expect(result.isErr()).toBe(true);
+        if (result.isErr()) {
+          expect(result.error.type).toBe('INVALID_CREDENTIALS');
+        }
+        expect(mockInitializeApp).not.toHaveBeenCalled();
+      });
     });
 
     it('should initialize successfully with valid config', async () => {
