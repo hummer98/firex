@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-17
+
+### Fixed
+- **`--credential-path`（設定の `credentialPath`）を指定すると、必ず認証エラーになっていた問題を修正**（#40）
+  - CLI が読み込む ESM ビルドの中で `require()` を使っていたため、`Dynamic require of "..." is not supported` で失敗していた
+  - 鍵ファイルを `fs` で読むようにし、相対パスは今のフォルダから解決するようにした（MCP サーバーも同じ処理を使う）
+
+### Security
+- firebase-admin を 13 から 14 に更新（#41）。@google-cloud/firestore 9 になり、uuid の advisory（GHSA-w5hq-g745-h8pq）が消えた。firex の使い方は変わらない
+- date-fns・@date-fns/tz・yaml を更新（#29）
+- 開発時だけ: ESLint 10 と typescript-eslint 8（flat config）に移行（#42）。GitHub Actions を更新（#28）
+
 ## [0.10.0] - 2026-12-13
 
 ### Changed
@@ -269,7 +281,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API key and OAuth token masking
 - Secure file permission recommendations
 
-[Unreleased]: https://github.com/hummer98/firex/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/hummer98/firex/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/hummer98/firex/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/hummer98/firex/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/hummer98/firex/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/hummer98/firex/compare/v0.9.0...v0.9.1
