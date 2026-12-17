@@ -211,7 +211,6 @@ export class FirebaseChecker {
   /**
    * Check Firestore access permissions
    */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async checkFirestoreAccess(_config: Config): Promise<Result<CheckResult, CheckerError>> {
     try {
       const firestore = this.getFirestore();

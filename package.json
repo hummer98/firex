@@ -20,8 +20,8 @@
     "test:e2e": "FIRESTORE_EMULATOR_HOST=localhost:8080 vitest --run src/e2e/",
     "test:perf": "FIRESTORE_EMULATOR_HOST=localhost:8080 vitest --run src/performance/",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src --ext .ts",
-    "lint:fix": "eslint src --ext .ts --fix",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
     "prepare": "npm run build",
     "prepublishOnly": "npm run test && npm run build",
     "sync:plugin-version": "node scripts/sync-plugin-version.mjs",
@@ -97,15 +97,16 @@
     "zod": "^4.2.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20.19.27",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
     "@vitest/coverage-v8": "^4.1.12",
     "conventional-changelog-cli": "^5.0.0",
-    "eslint": "^8.57.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^4.1.12"
   }
 }
