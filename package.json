@@ -92,7 +92,7 @@
     "firebase-admin": "^14.6.0",
     "js-yaml": "^4.1.1",
     "neverthrow": "^7.2.0",
-    "oclif": "^4.17.0",
+    "oclif": "^6.0.19",
     "yaml": "^2.8.2",
     "zod": "^4.2.1"
   },
