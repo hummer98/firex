@@ -82,7 +82,7 @@
   },
   "dependencies": {
     "@date-fns/tz": "^1.4.1",
-    "@inquirer/prompts": "^7.10.1",
+    "@inquirer/prompts": "^9.0.0",
     "@modelcontextprotocol/sdk": "^1.25.1",
     "@oclif/core": "^3.27.0",
     "@toon-format/toon": "^2.1.0",
