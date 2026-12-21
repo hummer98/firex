@@ -99,7 +99,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^20.19.27",
+    "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^4.1.12",
     "conventional-changelog-cli": "^5.0.0",
     "eslint": "^10.17.0",
