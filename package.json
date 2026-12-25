@@ -84,7 +84,7 @@
     "@date-fns/tz": "^1.4.1",
     "@inquirer/prompts": "^7.10.1",
     "@modelcontextprotocol/sdk": "^1.25.1",
-    "@oclif/core": "^3.27.0",
+    "@oclif/core": "^5.1.18",
     "@toon-format/toon": "^2.1.0",
     "cli-table3": "^0.6.5",
     "cosmiconfig": "^9.0.0",
@@ -92,7 +92,7 @@
     "firebase-admin": "^14.6.0",
     "js-yaml": "^4.1.1",
     "neverthrow": "^7.2.0",
-    "oclif": "^4.17.0",
+    "oclif": "^6.0.20",
     "yaml": "^2.8.2",
     "zod": "^4.2.1"
   },
